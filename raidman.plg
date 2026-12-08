@@ -8,7 +8,7 @@
      then commits both lines to main, so the copy on main always describes a
      published package. See "Releasing" in README.md. -->
 <!ENTITY version   "2026.12.08">
-<!ENTITY sha256    "">
+<!ENTITY sha256    "710dc03c9a9cc2dc9ef3eeb220b9a50b104f5a11a7096f4831f4e1faf8a33fec">
 <!ENTITY launch    "Settings/raidman">
 <!ENTITY gitURL    "https://github.com/routecore/raidman-plugin">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/routecore/raidman-plugin/main/raidman.plg">
