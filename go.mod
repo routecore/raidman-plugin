@@ -12,7 +12,7 @@ require (
 	github.com/moby/moby/api v1.57.0
 	github.com/moby/moby/client v0.6.3
 	golang.org/x/sys v0.41.0
-	libvirt.org/go/libvirtxml v1.12008.0
+	libvirt.org/go/libvirtxml v1.12010.0
 )
 
 require (
