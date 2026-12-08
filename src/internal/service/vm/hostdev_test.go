@@ -19,7 +19,7 @@ func readFixture(t *testing.T, name string) string {
 }
 
 func TestParseHostdevs(t *testing.T) {
-	refs, err := parseHostdevs(readFixture(t, "domain_hostdevs.xml"))
+	refs, err := parseHostdevs(readFixture(t, "domain_hostdevs.xml.fixture"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -135,7 +135,7 @@ func TestResolveHostdevs(t *testing.T) {
 		[]string{filepath.Join(t.TempDir(), "missing.ids"), filepath.Join(abs, "pci.ids")},
 		[]string{filepath.Join(abs, "usb.ids")})
 
-	refs, err := parseHostdevs(readFixture(t, "domain_hostdevs.xml"))
+	refs, err := parseHostdevs(readFixture(t, "domain_hostdevs.xml.fixture"))
 	if err != nil {
 		t.Fatal(err)
 	}

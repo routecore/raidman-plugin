@@ -3,6 +3,7 @@
 # Lint raidman.plg and the Community Applications XML files:
 #   - raidman.plg, raidman.xml and ca_profile.xml are well-formed XML and the
 #     plg's entities resolve (a broken CDATA/entity split fails here);
+#   - no other .xml file is in the repository (CA would list it as an app);
 #   - the plugin version has the release format and has a <CHANGE> entry;
 #   - every <FILE> that downloads something has an https <URL> and a 64-hex
 #     <SHA256> (the Community Applications requirement);
@@ -45,6 +46,14 @@ trap 'rm -rf "$WORK"' EXIT
 # Well-formed XML; --noent also resolves every entity of the plg.
 xmllint --noout --nonet "$PLG" "$ROOT/raidman.xml" "$ROOT/ca_profile.xml" || fail "XML is not well-formed"
 xmllint --noout --noent --nonet "$PLG" || fail "$PLG: entities do not resolve"
+
+# Community Applications clones this repository and lists every .xml file in
+# it as an app template (a test fixture once showed up there as a "Plex" app).
+# Only the CA template and the repository profile may be .xml; store other XML
+# as *.xml.fixture or similar.
+STRAY_XML=$(cd "$ROOT" && find . \( -name .git -o -name dist -o -name node_modules \) -prune -o \
+  -type f -iname '*.xml' ! -path ./raidman.xml ! -path ./ca_profile.xml -print | sort)
+[ -z "$STRAY_XML" ] || fail "only raidman.xml and ca_profile.xml may be .xml files (Community Applications lists the rest as apps): $(echo "$STRAY_XML" | tr '\n' ' ')"
 
 VERSION=$(xpath 'string(/PLUGIN/@version)')
 [[ $VERSION =~ $VERSION_RE ]] || fail "plugin version '$VERSION' is not YYYY.MM.DD[a-z]"
