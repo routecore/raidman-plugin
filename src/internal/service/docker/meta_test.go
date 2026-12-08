@@ -3,6 +3,7 @@ package docker
 import (
 	"net/netip"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -14,13 +15,37 @@ func withMetaFixtures(t *testing.T) {
 	t.Helper()
 	oldT, oldN, oldX := TemplatesUserDir, NetworkIniPath, NginxIniPath
 	t.Cleanup(func() { TemplatesUserDir, NetworkIniPath, NginxIniPath = oldT, oldN, oldX })
-	TemplatesUserDir = "testdata/templates-user"
+	TemplatesUserDir = userTemplatesDir(t)
 	NetworkIniPath = "testdata/network.ini"
 	NginxIniPath = "testdata/nginx.ini"
 }
 
+// userTemplatesDir copies testdata/templates-user/*.xml.fixture into a temp
+// directory as *.xml, the names Unraid gives user templates. The fixtures are
+// not stored as .xml because Community Applications clones this repository
+// and lists every .xml file in it as an app template.
+func userTemplatesDir(t *testing.T) string {
+	t.Helper()
+	src, err := filepath.Glob("testdata/templates-user/*.xml.fixture")
+	if err != nil || len(src) == 0 {
+		t.Fatalf("no template fixtures (%v)", err)
+	}
+	dir := t.TempDir()
+	for _, p := range src {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		name := strings.TrimSuffix(filepath.Base(p), ".fixture")
+		if err := os.WriteFile(filepath.Join(dir, name), b, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
 func TestParseTemplate(t *testing.T) {
-	f, err := os.Open("testdata/templates-user/my-plex.xml")
+	f, err := os.Open("testdata/templates-user/my-plex.xml.fixture")
 	if err != nil {
 		t.Fatal(err)
 	}
