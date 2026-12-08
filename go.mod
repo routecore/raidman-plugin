@@ -11,7 +11,7 @@ require (
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // upstream main: fixes GO-2026-6278 (no tagged release yet)
 	github.com/moby/moby/api v1.57.0
 	github.com/moby/moby/client v0.6.3
-	golang.org/x/sys v0.41.0
+	golang.org/x/sys v0.50.0
 	libvirt.org/go/libvirtxml v1.12008.0
 )
 
